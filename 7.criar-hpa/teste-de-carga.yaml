@@ -15,7 +15,7 @@ spec:
     spec:
       containers:
         - name: teste-carga # Nome do container
-          image: helderprado/teste-carga:2.0 # Imagem do container (substitua conforme necessário)
+          image: anna/teste-carga:2.0 # Imagem do container (substitua conforme necessário)
           imagePullPolicy: Always # Política para sempre buscar a imagem mais recente
 
 ---

@@ -5,7 +5,7 @@
 > - Docker em execução (Docker Desktop no Windows/macOS ou Docker Engine no Linux)
 > - `kind` e `kubectl` instalados (consulte o Material Complementar)
 > - Recomendado: pelo menos **4 GB a 8 GB de RAM livre** e portas **80** e **443** desocupadas na máquina local.
-> - **Nota sobre Docker Hub:** os comandos `docker build` e `docker run` servem para testar a imagem localmente. O comando `docker push` para `helderprado/...` exige permissão na conta do autor; nos manifestos `.yaml`, utilizaremos diretamente as imagens públicas já publicadas no Docker Hub (ou, se preferir usar a sua própria imagem, altere o nome para o seu usuário do Docker Hub ou carregue a imagem no Kind com `kind load docker-image <IMAGEM> --name k8s-cluster`).
+> - **Nota sobre Docker Hub:** os comandos `docker build` e `docker run` servem para testar a imagem localmente. O comando `docker push` para `anna/...` exige permissão na conta do autor; nos manifestos `.yaml`, utilizaremos diretamente as imagens públicas já publicadas no Docker Hub (ou, se preferir usar a sua própria imagem, altere o nome para o seu usuário do Docker Hub ou carregue a imagem no Kind com `kind load docker-image <IMAGEM> --name k8s-cluster`).
 
 ---
 
@@ -71,8 +71,8 @@ cd ../2.criar-pod
 
 # [Opcional] Criar e testar a imagem Docker da aplicação localmente
 cd aplicacao
-docker build -t helderprado/servidor-python:1.0 .
-docker run --rm -p 8000:8000 -e USERNAME=kubernetes -e PASSWORD=sou-um-segredo helderprado/servidor-python:1.0
+docker build -t anna/servidor-python:1.0 .
+docker run --rm -p 8000:8000 -e USERNAME=kubernetes -e PASSWORD=sou-um-segredo anna/servidor-python:1.0
 # Pressione Ctrl+C no terminal dos logs para derrubar e remover o container
 cd ..
 
@@ -129,13 +129,13 @@ kubectl get replicaset
 
 # [Opcional] Atualizando e testando localmente a imagem da aplicação para a versão 2.0
 cd aplicacao-atualizada
-docker build -t helderprado/servidor-python:2.0 .
-docker run --rm -p 8000:8000 helderprado/servidor-python:2.0
+docker build -t anna/servidor-python:2.0 .
+docker run --rm -p 8000:8000 anna/servidor-python:2.0
 # Pressione Ctrl+C no terminal dos logs para derrubar e remover o container
 cd ..
 ```
 
-Altere a tag da imagem no arquivo `3.criar-replicaset/replicaset.yaml` de `1.0` para `2.0` (`helderprado/servidor-python:2.0`), salve e continue:
+Altere a tag da imagem no arquivo `3.criar-replicaset/replicaset.yaml` de `1.0` para `2.0` (`anna/servidor-python:2.0`), salve e continue:
 
 ```bash
 # Atualizando as configurações do ReplicaSet
@@ -185,7 +185,7 @@ kubectl get deployments
 kubectl get replicasets
 ```
 
-Altere a versão da imagem no arquivo `4.criar-deployment/deployment.yaml` de `1.0` para `2.0` (`helderprado/servidor-python:2.0`), salve e continue:
+Altere a versão da imagem no arquivo `4.criar-deployment/deployment.yaml` de `1.0` para `2.0` (`anna/servidor-python:2.0`), salve e continue:
 
 ```bash
 # Atualizando as configurações do Deployment

@@ -1,0 +1,67 @@
+# ==============================
+# Python
+# ==============================
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.eggs/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Ambientes virtuais
+venv/
+.venv/
+env/
+ENV/
+
+# ==============================
+# IDE e editores
+# ==============================
+.vscode/
+.idea/
+*.code-workspace
+
+# ==============================
+# Sistema operacional
+# ==============================
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# ==============================
+# Variáveis de ambiente e dados sensíveis
+# ==============================
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# ==============================
+# Logs e arquivos temporários
+# ==============================
+*.log
+*.tmp
+*.bak
+temp/
+
+# ==============================
+# Docker
+# ==============================
+docker-compose.override.yml
+
+# ==============================
+# Kubernetes / kind
+# ==============================
+*.kubeconfig
+
+# ==============================
+# Arquivos gerados
+# ==============================
+build/
+dist/
+.cache/

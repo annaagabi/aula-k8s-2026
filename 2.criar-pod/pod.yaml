@@ -1,0 +1,26 @@
+apiVersion: v1 # Versão da API utilizada para o recurso
+kind: Pod # Tipo de recurso (Pod no caso)
+metadata:
+  name: servidor-python # Nome atribuído ao Pod
+  labels:
+    app: servidor-python # Rótulo (label) associado ao Pod (padronizado com os Services/Deployment)
+spec:
+  containers:
+    - name: servidor-python # Nome do contêiner
+      image: helderprado/servidor-python:1.0 # Imagem do contêiner a ser utilizada
+      imagePullPolicy: IfNotPresent # Baixa a imagem apenas se não estiver em cache local no nó
+
+      ports:
+        - containerPort: 8000 # Porta exposta pela aplicação dentro do contêiner
+
+      resources:
+        requests:
+          memory: "64Mi" # Quantidade mínima de memória reservada para o contêiner
+          cpu: "100m" # Quantidade mínima de CPU reservada para o contêiner
+        limits:
+          memory: "128Mi" # Limite máximo de memória para o contêiner
+          cpu: "100m" # Limite máximo de CPU para o contêiner
+
+      envFrom: # Carrega variáveis de ambiente a partir de um Secret
+        - secretRef:
+            name: servidor-python-secrets # Nome do Secret com as variáveis de ambiente
